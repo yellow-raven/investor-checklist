@@ -106,7 +106,8 @@ def format_value(metric: dict, value) -> str:
     if unit == "x":
         return f"{x:.2f}x"
     if unit == "pp":
-        return f"{x:+.1f} pp"
+        signed = min(metric.get("green", 0), metric.get("red", 0)) < 0
+        return f"{x:+.1f} pp" if signed else f"{x:.1f} pp"
     if unit == "years":
         return f"{x:.1f} years"
     if unit == "months":

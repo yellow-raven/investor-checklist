@@ -118,3 +118,8 @@ def test_skill_frontmatter():
     assert "name: investor-checklist" in front
     desc = front.split("description:", 1)[1].strip().strip('"')
     assert 0 < len(desc) <= 1024
+
+
+def test_pp_sign_only_where_thresholds_go_negative():
+    assert score.format_value(metric("project", "margin_drawdown_pp"), 1.4) == "1.4 pp"
+    assert score.format_value(metric("holding", "nav_excess_vs_index_pp"), 1.4) == "+1.4 pp"

@@ -1,0 +1,118 @@
+{
+  "_comment": "Single source of truth for every score. Percent values are written as percent numbers (10 means 10%). 'higher' metrics score green above 'green' and red below 'red'; 'lower' metrics score green below 'green' and red above 'red'; anything in between is yellow. 'bool' metrics score green when true. 'survival' marks the balance-sheet or staying-alive metric of each lens. After editing, run: python scripts/score.py sync-docs",
+  "compounder": {
+    "label": "Compounder",
+    "metrics": [
+      {"key": "revenue_cagr_5y", "label": "Revenue growth (5y CAGR)", "unit": "%", "better": "higher", "green": 10, "red": 5},
+      {"key": "eps_cagr_5y", "label": "Earnings growth (5y CAGR)", "unit": "%", "better": "higher", "green": 10, "red": 5},
+      {"key": "fcf_margin", "label": "Free cash flow margin", "unit": "%", "better": "higher", "green": 15, "red": 5},
+      {"key": "roic", "label": "Return on invested capital", "unit": "%", "better": "higher", "green": 15, "red": 10},
+      {"key": "net_debt_ebitda", "label": "Net debt / EBITDA", "unit": "x", "better": "lower", "green": 1.5, "red": 3, "survival": true}
+    ]
+  },
+  "growth": {
+    "label": "Growth stage",
+    "metrics": [
+      {"key": "revenue_cagr_3y", "label": "Revenue growth (3y CAGR)", "unit": "%", "better": "higher", "green": 25, "red": 15},
+      {"key": "gross_margin", "label": "Gross margin", "unit": "%", "better": "higher", "green": 70, "red": 50},
+      {"key": "fcf_margin_after_sbc", "label": "FCF margin after stock-based pay", "unit": "%", "better": "higher", "green": 10, "red": 0, "survival": true},
+      {"key": "rule_of_40", "label": "Rule of 40 (growth + FCF margin)", "unit": "%", "better": "higher", "green": 40, "red": 25},
+      {"key": "share_dilution_3y", "label": "Share count growth (3y, per year)", "unit": "%", "better": "lower", "green": 2, "red": 5}
+    ]
+  },
+  "cyclical": {
+    "label": "Cyclical and commodity",
+    "metrics": [
+      {"key": "roic_through_cycle", "label": "ROIC through the cycle (7–10y average)", "unit": "%", "better": "higher", "green": 12, "red": 8},
+      {"key": "cost_curve_quartile", "label": "Cost position (cost-curve quartile)", "unit": "Q", "better": "lower", "green": 2, "red": 2},
+      {"key": "fcf_positive_in_trough", "label": "FCF positive in the worst year", "unit": "bool", "better": "bool", "survival": true},
+      {"key": "net_debt_midcycle_ebitda", "label": "Net debt / mid-cycle EBITDA", "unit": "x", "better": "lower", "green": 1.5, "red": 2.5, "survival": true},
+      {"key": "asset_life_years", "label": "Reserve or asset life", "unit": "years", "better": "higher", "green": 20, "red": 10}
+    ]
+  },
+  "royalty": {
+    "label": "Royalty and streaming",
+    "metrics": [
+      {"key": "cash_margin", "label": "Cash margin", "unit": "%", "better": "higher", "green": 80, "red": 65},
+      {"key": "top_asset_share", "label": "Largest asset's share of revenue", "unit": "%", "better": "lower", "green": 25, "red": 40},
+      {"key": "volume_per_share_cagr_5y", "label": "Attributable volume per share (5y CAGR)", "unit": "%", "better": "higher", "green": 5, "red": 0},
+      {"key": "g_and_a_pct_revenue", "label": "G&A / revenue", "unit": "%", "better": "lower", "green": 8, "red": 15},
+      {"key": "net_debt_ebitda", "label": "Net debt / EBITDA", "unit": "x", "better": "lower", "green": 1, "red": 2, "survival": true}
+    ]
+  },
+  "infrastructure": {
+    "label": "Infrastructure and concessions",
+    "metrics": [
+      {"key": "affo_per_unit_cagr_5y", "label": "FFO or AFFO per share (5y CAGR)", "unit": "%", "better": "higher", "green": 7, "red": 4},
+      {"key": "affo_payout_ratio", "label": "Payout ratio of AFFO", "unit": "%", "better": "lower", "green": 75, "red": 90},
+      {"key": "contracted_share", "label": "Contracted, regulated or concession share of EBITDA", "unit": "%", "better": "higher", "green": 80, "red": 60},
+      {"key": "interest_coverage", "label": "EBITDA / interest", "unit": "x", "better": "higher", "green": 4, "red": 2.5, "survival": true},
+      {"key": "net_debt_ebitda", "label": "Net debt / EBITDA", "unit": "x", "better": "lower", "green": 4, "red": 6}
+    ]
+  },
+  "bank": {
+    "label": "Bank",
+    "metrics": [
+      {"key": "roe_5y_avg", "label": "Return on equity (5y average)", "unit": "%", "better": "higher", "green": 15, "red": 10},
+      {"key": "tbvps_div_cagr_5y", "label": "Tangible book value per share + dividends (5y CAGR)", "unit": "%", "better": "higher", "green": 10, "red": 5},
+      {"key": "cet1_ratio", "label": "CET1 ratio", "unit": "%", "better": "higher", "green": 12, "red": 10, "survival": true},
+      {"key": "efficiency_ratio", "label": "Cost / income", "unit": "%", "better": "lower", "green": 50, "red": 60},
+      {"key": "net_npl_ratio", "label": "Net non-performing loans / loans", "unit": "%", "better": "lower", "green": 1, "red": 2.5}
+    ]
+  },
+  "insurer": {
+    "label": "Insurer",
+    "metrics": [
+      {"key": "combined_ratio_5y_avg", "label": "Combined ratio (5y average)", "unit": "%", "better": "lower", "green": 95, "red": 100},
+      {"key": "operating_roe_5y_avg", "label": "Operating ROE (5y average)", "unit": "%", "better": "higher", "green": 12, "red": 8},
+      {"key": "bvps_div_cagr_5y", "label": "Book value per share + dividends (5y CAGR)", "unit": "%", "better": "higher", "green": 10, "red": 5},
+      {"key": "solvency_ratio", "label": "Regulatory capital ratio", "unit": "%", "better": "higher", "green": 180, "red": 150, "survival": true},
+      {"key": "favourable_reserve_development", "label": "Prior-year reserves released on average (5y)", "unit": "bool", "better": "bool"}
+    ]
+  },
+  "lender": {
+    "label": "Lender and lessor",
+    "metrics": [
+      {"key": "roe_5y_avg", "label": "Return on equity (5y average)", "unit": "%", "better": "higher", "green": 15, "red": 10},
+      {"key": "bvps_div_cagr_5y", "label": "Book value per share + dividends (5y CAGR)", "unit": "%", "better": "higher", "green": 10, "red": 5},
+      {"key": "net_credit_loss_ratio", "label": "Net credit losses / average loans or leases", "unit": "%", "better": "lower", "green": 1, "red": 2.5},
+      {"key": "fee_revenue_share", "label": "Fee and service share of net revenue", "unit": "%", "better": "higher", "green": 30, "red": 15},
+      {"key": "tangible_leverage", "label": "Debt / tangible equity", "unit": "x", "better": "lower", "green": 5, "red": 8, "survival": true}
+    ]
+  },
+  "project": {
+    "label": "Project and backlog",
+    "metrics": [
+      {"key": "book_to_bill_3y", "label": "Book-to-bill (3y average)", "unit": "x", "better": "higher", "green": 1.1, "red": 0.9},
+      {"key": "backlog_years", "label": "Backlog / annual revenue", "unit": "years", "better": "higher", "green": 2, "red": 1},
+      {"key": "fcf_conversion_5y", "label": "FCF / net income (5y)", "unit": "%", "better": "higher", "green": 90, "red": 60},
+      {"key": "margin_drawdown_pp", "label": "Worst operating-margin drop (5y)", "unit": "pp", "better": "lower", "green": 2, "red": 5},
+      {"key": "net_debt_ebitda", "label": "Net debt / EBITDA", "unit": "x", "better": "lower", "green": 1.5, "red": 3, "survival": true}
+    ]
+  },
+  "holding": {
+    "label": "Holding company",
+    "metrics": [
+      {"key": "nav_div_cagr_10y", "label": "NAV or book value per share + dividends (10y CAGR)", "unit": "%", "better": "higher", "green": 10, "red": 5},
+      {"key": "nav_excess_vs_index_pp", "label": "NAV growth vs benchmark index (10y, per year)", "unit": "pp", "better": "higher", "green": 2, "red": -2},
+      {"key": "top_holding_share", "label": "Largest holding / NAV", "unit": "%", "better": "lower", "green": 25, "red": 50},
+      {"key": "costs_pct_nav", "label": "Holding costs and fees / NAV", "unit": "%", "better": "lower", "green": 0.5, "red": 1.5},
+      {"key": "holdco_ltv", "label": "Holding-level net debt / portfolio value", "unit": "%", "better": "lower", "green": 10, "red": 25, "survival": true}
+    ]
+  },
+  "early_stage": {
+    "label": "Early stage",
+    "metrics": [
+      {"key": "cash_runway_months", "label": "Cash runway", "unit": "months", "better": "higher", "green": 24, "red": 12, "survival": true},
+      {"key": "share_dilution_annual", "label": "Share count growth (per year)", "unit": "%", "better": "lower", "green": 5, "red": 15},
+      {"key": "funding_gap_pct_mcap", "label": "Funding still needed / market cap", "unit": "%", "better": "lower", "green": 25, "red": 75},
+      {"key": "milestones_on_schedule", "label": "Last stated milestones met on time", "unit": "bool", "better": "bool"},
+      {"key": "insider_ownership", "label": "Insider ownership", "unit": "%", "better": "higher", "green": 10, "red": 3}
+    ]
+  },
+  "fund": {
+    "label": "Fund or ETF",
+    "scored": false,
+    "metrics": []
+  }
+}
